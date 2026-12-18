@@ -1,0 +1,2 @@
+解压后将含 SKILL.md 的 bank-client-activity-plan 整个目录放到 ~/.codex/skills/，已有同名版本请先备份。新开对话，输入「使用 $bank-client-activity-plan，基于内置家庭收支日历，制作全流程演练包」。
+生成需要 Node.js 18+。PPTX 和 PNG 导出还需 pptxgenjs 与 sharp。详见 references/delivery.md。

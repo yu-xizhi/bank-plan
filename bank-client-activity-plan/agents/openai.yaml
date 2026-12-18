@@ -1,0 +1,7 @@
+interface:
+  display_name: "银行客户活动方案"
+  short_description: "从沙龙选题到现场主课件、配图海报、逐页讲稿与会后复盘"
+  brand_color: "#142E46"
+  default_prompt: "使用 $bank-client-activity-plan，根据我的网点和客户情况，制作一套含图文主课件的完整客户活动包。"
+policy:
+  allow_implicit_invocation: true
