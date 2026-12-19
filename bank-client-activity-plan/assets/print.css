@@ -1,0 +1,170 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+body {
+  font-size: 12pt;
+  line-height: 1.6;
+}
+.sheet {
+  width: 100%;
+  margin: auto;
+  position: relative;
+}
+.sheet h1 {
+  font-size: 23pt;
+  margin: 3mm 0 5mm;
+}
+.sheet h2 {
+  font-size: 19pt;
+}
+.sheet small {
+  font-size: 10pt;
+}
+.sheet table {
+  table-layout: fixed;
+  font-size: 11pt;
+  min-width: 0;
+}
+.sheet th {
+  color: var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  padding: 1.5mm 1mm;
+  font-size: 11pt;
+}
+.sheet td {
+  height: 9.5mm;
+  padding: 1mm 2mm;
+}
+.exercise td {
+  height: 13mm;
+  border: 1px solid var(--line-strong);
+}
+.exercise table {
+  margin: 5mm 0;
+}
+.write {
+  border-bottom: 1px solid var(--line-strong);
+  height: 10mm;
+}
+.feedback {
+  display: grid;
+  grid-template-rows: 132mm 132mm;
+}
+.card {
+  padding: 8mm 0;
+}
+.cut {
+  position: absolute;
+  top: 132mm;
+  left: 0;
+  border-top: 1px dashed var(--line-strong);
+  width: 100%;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.card hr {
+  margin: 9mm 0 4mm;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.box {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.choice {
+  display: inline-block;
+  margin-right: 1em;
+}
+.register {
+  display: flex;
+  flex-direction: column;
+  min-height: 265mm;
+}
+.register p {
+  margin: 2mm 0;
+}
+.register p:last-child {
+  margin-top: auto;
+  padding-top: 5mm;
+  display: flex;
+  justify-content: space-between;
+}
+.register th:first-child {
+  width: 12%;
+}
+.register th:nth-child(3) {
+  width: 17%;
+}
+@media screen {
+  body {
+    background: var(--bg-desk);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--navy);
+    padding: 10px 3%;
+    color: white;
+    font-size: 14px;
+  }
+  .sheet {
+    background: var(--bg-surface);
+    width: min(210mm, 96vw);
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: min(14mm, 5vw);
+    box-shadow: 0 10px 30px rgba(16, 42, 66, 0.09);
+  }
+  .cut {
+    left: min(14mm, 5vw);
+    top: calc(132mm + min(14mm, 5vw));
+    width: calc(100% - min(28mm, 10vw));
+  }
+}
+@media screen and (max-width: 630px) {
+  .feedback {
+    grid-template-rows: auto auto;
+  }
+  .cut {
+    position: static;
+    width: 100%;
+  }
+  .sheet {
+    font-size: 14px;
+  }
+  .sheet td,
+  .sheet th {
+    padding: 3px;
+    font-size: 13px;
+  }
+}
+@media print {
+  .feedback {
+    break-inside: avoid;
+  }
+  .sheet {
+    break-after: page;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+  .register {
+    break-inside: avoid;
+  }
+  .card {
+    break-inside: avoid;
+  }
+  .sheet tr:hover {
+    background: none;
+  }
+}

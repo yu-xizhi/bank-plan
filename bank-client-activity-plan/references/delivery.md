@@ -24,7 +24,7 @@ node scripts/build.mjs examples/日历/event.json 我的完整包 --pptx --png
 第二条需 Node 能解析 pptxgenjs 和 sharp，机器有中文字体。若没有且环境允许，在技能目录安装 npm install --no-save --no-package-lock pptxgenjs@4 sharp@0.34。基础版无 npm 依赖。不要把 node_modules、客户数据、活动工作区提交到公共仓库。
 
 - demo 表示演练，正式场次再改成 false。credit 设为 false 可关闭内部署名。日期、地点、机构和报名途径应先核准。
-- images 每项为相对路径 file、来源 source、简明替代文字 alt。仅支持同目录下方形 JPG/PNG，主体避开最外 20%。cover 指向主图。从 0 开始编号。
+- images 每项为相对路径 file、来源 source、简明替代文字 alt。使用同目录下 JPG/PNG，主体避开最外 20%。cover 指向主图。从 0 开始编号。
 - agenda 每行依次填开始时间、结束时间、名称、负责人、客户动作。lesson 是主讲所在行的从零编号。多主讲拆分课件，执行版统一列出各讲师与切换时间。
 - slides 每行依次填短标签、标题、正文、当页提示、图片索引或 null、分钟数、短版是否保留、口播全文。标题控制在两行，正文尽量三行内。用 short 写压缩转场，answer 写答案，exercise 和 columns 对应 A4 练习与表头。讲师版 PPTX 含备注，投屏使用放映模式，客户分享用不含备注的离线 HTML。
 - budget.items 的 count 可填 clients、staff、all 或 fixed，前三种在对应人数上加 extra，fixed 直接用 extra 作数量。人数变更时还要核对自由文本、场地容量、固定桌数及其他线下约束。字段见 operations.md。
@@ -35,3 +35,12 @@ node scripts/build.mjs examples/日历/event.json 我的完整包 --pptx --png
 1. 用 node scripts/validate-plan.mjs 文件路径 检查两个方案，构建时也会自动执行。核对正文与数据、讲师、场地、数量、印刷和各材料中的独立文案。关键信息变动后重生成到新目录。
 2. 分别打开客户、银行和内部文件。桌面及窄屏验证锚点、主持稿开关、Esc、放映左右键、放大与离线图片。逐页核对 PPTX、图像裁切、中文字体、公式、备注和教学步骤。A4 按实际尺寸预览，海报核对时间地点、报名方式及文字可读性。
 3. 检查银行 HTML 源码、客户文件与备注，不得夹带预算底价、名单、内部批注或个人落款。客户侧不分发演讲者备注。复盘表留给现场填写，未发生不填成果。交付时区分已通过检查、待审批和未实测。
+
+## 3.1 制作细节
+
+- 提供非方形图表时给对应 images 项写入 `"fit": "contain"`，在主课件 HTML 与 PPTX 中完整放置。照片默认 cover。主视觉选居中可裁切的照片。照片建议短边至少 1024px，低于 800px 或偏离正方形超过 10% 时会提醒。
+- 海报用 partner 展示联合主办方，发布前核对双方名称、风险文字和审批状态。qr 可填同场目录的 PNG 或 JPEG 相对路径，缺省不预留空位。有二维码须用手机复扫成品核实去向。标题、引言和时间可手动换行。文字超出安全区域时精简并重新构建，风险提示需保留核定口径。
+- exercisePrompt 为练习纸末行提示，默认“今天我最想先落实的一步”。exerciseRows 为正整数，默认 7。feedbackOptions 是非空短句数组，默认三项。按主题修改并检查 A4 分页。
+- invite 每条按“渠道｜正文”填写。正文可写 {start}、{end} 和 {duration}，依次替换为活动起止时刻和总分钟数。preparation、host、faq、followup 使用“节点或问题｜正文”。不含分隔符时保留原文。
+- 先核对 1440、1024 和 390 像素宽度，按目录、静屏、翻页、全屏、投屏和纸质场景试用。浏览器打印时按原尺寸关闭页眉页脚。风险说明在窄屏可能省略，现场与外发前确认完整展示。演练结果不能代替机构审核。
+- 在技能目录运行 node scripts/test-validator.mjs 和 node scripts/test-build.mjs。可选依赖齐备时加 --full 测试 PNG 与 PPTX，并确保命令行可用 unzip。基础版无需这些依赖。

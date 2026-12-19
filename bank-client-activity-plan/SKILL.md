@@ -2,7 +2,7 @@
 name: bank-client-activity-plan
 description: 设计和落地银证联合客户沙龙、投资者教育与文化体验活动。按需推荐主题、修改方案、制作图文主课件和逐页讲稿，交付银行提案、客户物料、预算、执行手册与复盘表。
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "小于"
 ---
 
@@ -18,7 +18,7 @@ metadata:
 
 ## 制作与交付
 
-用户要求全流程时，直接生成文件。读 references/delivery.md 和 references/operations.md。复制 examples/日历/event.json 到独立工作目录作结构参考，按本次活动重写全部字段。优先用授权素材，缺图时使用可用的图像生成工具按主题制作一组相关配图，嵌入成品并记录来源。禁止把演练内容或与主题无关的图硬套到新活动。
+用户要求全流程时，直接生成文件。读 references/delivery.md 和 references/operations.md。复制 examples/日历/event.json 到独立工作目录作结构参考，按本次活动重写全部字段。优先用授权素材，缺图时使用可用的图像生成工具按主题制作一组相关配图，嵌入成品并记录来源。按主题填写 exercisePrompt、exerciseRows 和 feedbackOptions，图表使用 fit 为 contain 的版式。有核定的报名二维码时通过 qr 引用本地图片。禁止把演练内容或与主题无关的图硬套到新活动。
 
 用 Node.js 18 或更新版本运行技能目录里的 scripts/build.mjs，传入活动 JSON 与空输出目录。基础版离线工作。环境可用时加 --pptx --png 输出含演讲者备注的可编辑课件和竖版海报。缺依赖时用可用的等效工具补齐，明确列出未生成文件。特殊活动可按 templates/bank-plan-layout.md 定制页面。禁止用方案介绍、目录、图片提示词或空白框替代主课内容和成品图。
 
